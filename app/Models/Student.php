@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Student extends Model
+{
+    //
+     protected $fillable = [
+            'reg_no',
+            'name',
+            'address',
+            'DOB',
+            'age',
+            'weight',
+            'department_id',
+            'course_id'
+    ];
+}
