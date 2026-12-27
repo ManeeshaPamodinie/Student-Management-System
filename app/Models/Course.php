@@ -8,7 +8,8 @@ class Course extends Model
 {
        protected $fillable = [
             'course_code',
-            'title',
-            'department_id'
+            'name',
+            'description',
+            'credits'
     ];
 }

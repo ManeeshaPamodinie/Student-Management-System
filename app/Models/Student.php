@@ -10,11 +10,11 @@ class Student extends Model
      protected $fillable = [
             'reg_no',
             'name',
+            'email',
             'address',
             'DOB',
-            'age',
-            'weight',
-            'department_id',
-            'course_id'
+            'phone_no',
+            'password',
+    
     ];
 }

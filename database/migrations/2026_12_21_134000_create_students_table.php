@@ -13,14 +13,13 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
-            $table->string(column:'reg_no');
+            $table->string(column:'reg_no') -> unique();
             $table->string(column:'name');
+            $table->string(column:'email');
             $table->string(column:'address');
             $table->date(column:'DOB');
-            $table->integer(column:'age');
-            $table->double(column:'weight');
-            $table->foreignId('department_id')->constrained()->onDelete('cascade');
-            $table->foreignId('course_id')->constrained()->onDelete('cascade');
+            $table->integer(column:'phone_no');
+            $table->integer(column:'password');
             $table->timestamps();
         });
     }
