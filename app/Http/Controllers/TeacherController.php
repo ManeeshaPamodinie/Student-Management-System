@@ -39,4 +39,53 @@ class TeacherController extends Controller
             return $e->getMessage();
         }
     }
+
+    public function edit($id){
+        $teacher = Teacher::query()
+            ->where('id', $id)
+            -> first();
+        return view('teachers.teacher_update_form', compact('teacher'));
+
+    }
+
+    public function update(Request $request)
+    {
+        try {
+            Teacher::query()
+                ->where('id', $request->id)
+                ->update([
+                'name'          => $request->name,
+                'email'         => $request->email,
+                'nic'         => $request->nic,
+                'address'       => $request->address,
+                'qualification' => $request->qualification,
+                'phone_no'       => $request->phone,
+                'password'       => $request->password,
+                
+                ]);
+                
+
+            return redirect()-> route('teacher.list');
+        }catch(\Exception $e){
+            return $e->getMessage();
+        }
+    }
+
+
+    public function delete($id){
+        try{
+            Teacher::query()
+                ->where('id', $id)
+                ->delete();
+
+            return redirect()->route('teacher.list');
+
+        }
+        catch(\Exception $e){
+            return $e;
+        }
+
+
+    }
+
 }

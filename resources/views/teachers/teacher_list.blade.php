@@ -20,6 +20,7 @@
                             <th scope="col">Address</th>
                             <th scope="col">Qualification</th>
                             <th scope="col">Phone No</th>
+                            <th>Action</th>
                             
                         </tr>
                     </thead>
@@ -33,6 +34,10 @@
                             <td>{{$teacher->address}}</td>
                             <td>{{$teacher->qualification}}</td>
                             <td>{{$teacher->phone_no}}</td>
+                            <td class="text-nowrap">
+                                <a href="{{route('teacher.edit', $teacher->id)}}" class= "btn btn-warning btn-sm">Update</a>
+                                <a href="{{route('teacher.delete', $teacher->id)}}" class= "btn btn-danger btn-sm">Delete</a>
+                            </td>
 
                         </tr>
 

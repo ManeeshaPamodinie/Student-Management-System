@@ -54,6 +54,9 @@
             </form>
         </div>
     </div>
+    <div class="col-6">
+        <a href="{{route('teacher.list')}}" class="btn btn-primary">View List</a>
+    </div>
 </div>
 
 @endsection

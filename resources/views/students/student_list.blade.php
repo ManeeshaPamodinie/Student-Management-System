@@ -1,7 +1,7 @@
 @extends('app')
 
 @push('title')
-    Student Dashboard
+    Student List
 @endpush
 
 @section('content')
@@ -9,6 +9,13 @@
     <div class="row">
         <div class="col-md-12">
             <h1 class="mb-4 ">Student List</h1>
+            <form action="{{ route('student.list') }}" method="get">
+                <input type="text" name="search" class="form-contrl" value="{{request('search') }}">
+                <button type="submit" class="btn btn-primary w-60">Search</button>
+                @if(request('search'))
+                    <a href="{{route('student.list')}}" class="btn btn-secondary">Reset</a>
+                @endif 
+            </form>
             <div class="table-responsive">
                 <table class="table align-middle">
                     <thead class="text-nowrap">
@@ -32,8 +39,8 @@
                             <td>{{$student->DOB}}</td>
                             <td>{{$student->phone_no}}</td>
                             <td>
-                                <button class= "btn btn-warning btn-sm">Update</button>
-                                <button class= "btn btn-danger btn-sm">Delete</button>
+                                <a href="{{route('student.edit', $student->id)}}" class= "btn btn-warning btn-sm">Update</a>
+                                <a href="{{route('student.delete', $student->id)}}" class= "btn btn-danger btn-sm">Delete</a>
                             </td>
                         </tr>
 

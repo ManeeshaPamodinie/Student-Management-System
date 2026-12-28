@@ -8,8 +8,15 @@ use Illuminate\Http\Request;
 class StudentController extends Controller
 {
 
-    public function index(){
-        $students = Student::all();
+    public function index(Request $request){
+        $search = $request->input('search');
+        $students = Student::query()
+            ->when($search, function ($query, $search) {
+            $query->where('reg_no', 'LIKE', "%{$search}%")
+                  ->orwhere('name', 'LIKE', "%{$search}%");
+            })
+            ->get();
+            
         return view('students.student_list' ,compact('students'));
     }
     
@@ -33,9 +40,57 @@ class StudentController extends Controller
                 
             ]);
 
-            return redirect()-> back();
+            return redirect()-> route('student.list');
         }catch(\Exception $e){
             return $e->getMessage();
         }
     }
+
+    public function edit($id){
+        $student = Student::query()
+            ->where('id', $id)
+            -> first();//>get() - returns a Collection, Laravel expects you to loop over $student with @foreach (or access $student[0]->name) instead of reading $student->name directly; //first() - this also can use , this only get one unique raw
+        return view('students.student_update_form', compact('student'));
+
+    }
+
+        public function update(Request $request)
+    {
+        try {
+            Student::query()
+                ->where('id', $request->id)
+                ->update([
+                    'reg_no'        => $request->register_no,
+                    'name'          => $request->name,
+                    'email'         => $request->email,
+                    'address'       => $request->address,
+                    'DOB'           => $request->dob,
+                    'phone_no'       => $request->phone,
+                    'password'       => $request->password,
+                ]);
+                
+
+            return redirect()-> route('student.list');
+        }catch(\Exception $e){
+            return $e->getMessage();
+        }
+    }
+
+    public function delete($id){
+        try{
+            Student::query()
+                ->where('id', $id)
+                ->delete();
+
+            return redirect()->route('student.list');
+
+        }
+        catch(\Exception $e){
+            return $e;
+        }
+
+
+    }
+
+
 }

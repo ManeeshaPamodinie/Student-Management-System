@@ -1,7 +1,7 @@
 @extends('app')
 
 @push('title')
-        Student dashboard
+        Student form
 @endpush
 @section('content')
 
@@ -53,6 +53,9 @@
                 <button type="submit" class="btn btn-primary w-100">Register</button>
             </form>
         </div>
+    </div>
+    <div class="col-6">
+        <a href="{{route('student.list')}}" class="btn btn-primary">View List</a>
     </div>
 </div>
 @endsection

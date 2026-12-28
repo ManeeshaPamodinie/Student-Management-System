@@ -28,8 +28,8 @@
                             <td>{{$course->description}}</td>
                             <td>{{$course->credits}}</td>
                             <td>
-                                <button class= "btn btn-warning btn-sm">Update</button>
-                                <button class= "btn btn-danger btn-sm">Delete</button>
+                                <a href="{{route('course.edit', $course->id)}}" class= "btn btn-warning btn-sm">Update</a>
+                                <a href="{{route('course.delete', $course->id)}}" class= "btn btn-danger btn-sm">Delete</a>
                             </td>
                         </tr>
 

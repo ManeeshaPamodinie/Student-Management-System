@@ -1,3 +1,5 @@
+{{--this app.blade file store the componets that have to show in every page--}}
+
 {{--place according to th order how the website it have to show--}}
 
 @include('component.head')
