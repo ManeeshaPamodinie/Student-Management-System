@@ -20,6 +20,7 @@
                 <table class="table align-middle">
                     <thead class="text-nowrap">
                         <tr>
+                            <th scope="col">Profile Photo</th>
                             <th scope="col">Reg No</th>
                             <th scope="col">Name</th>
                             <th scope="col">Email</th>
@@ -32,6 +33,15 @@
                     <tbody>
                         @foreach($students as $student)
                         <tr>
+                            <td>
+                                @if($student->image)
+                                    <img src="{{asset('storage/'.$student->image)}}"
+                                        width="50" 
+                                        height="50" 
+                                        class="rounded-circle object-fit-cover border">
+                                @endif
+
+                            </td>
                             <td>{{$student->reg_no}}</td>
                             <td>{{$student->name}}</td>
                             <td>{{$student->email}}</td>

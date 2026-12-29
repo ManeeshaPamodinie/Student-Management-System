@@ -12,7 +12,7 @@
         <div class="col-md-6">
             <h1 class="mb-4 text-center">Student Register Form</h1>
 
-            <form action="{{ route('student.store') }}" method="post">
+            <form action="{{ route('student.store') }}" method="post" enctype="multipart/form-data">
             @csrf
 
                 <div class="form-group mb-3">
@@ -48,6 +48,11 @@
                 <div class="form-group mb-3">
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="image">Student Image</label>
+                    <input type="file" id="image" name="image" class="form-control"  required>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">Register</button>

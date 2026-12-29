@@ -29,6 +29,8 @@ class StudentController extends Controller
     public function store(Request $request)
     {
         try {
+
+            $imagePath = ImageUpload::uploadImage($request ->file('image'), 'student/profile');
             Student::query()->create([
                 'reg_no'        => $request->register_no,
                 'name'          => $request->name,
@@ -37,6 +39,7 @@ class StudentController extends Controller
                 'DOB'           => $request->dob,
                 'phone_no'       => $request->phone,
                 'password'       => $request->password,
+                'image'       => $imagePath,
                 
             ]);
 

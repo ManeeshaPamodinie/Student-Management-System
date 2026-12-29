@@ -15,6 +15,7 @@ class Student extends Model
             'DOB',
             'phone_no',
             'password',
+            'image',
     
     ];
 }
