@@ -1,0 +1,47 @@
+.brand-panel {
+  background-color: #0b192c;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-ring {
+  position: absolute;
+  top: -110px;
+  left: -80px;
+  width: 440px;
+  height: 440px;
+  border: 62px solid rgba(18, 92, 163, 0.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.shape-dot {
+  position: absolute;
+  bottom: 24px;
+  left: 44%;
+  width: 58px;
+  height: 58px;
+  background-color: #0f67b1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.shape-pill {
+  position: absolute;
+  width: 64px;
+  height: 210px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0f67b1 0%, rgba(15, 103, 177, 0.15) 100%);
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+
+.shape-pill-1 {
+  bottom: -35px;
+  right: 170px;
+}
+
+.shape-pill-2 {
+  bottom: -45px;
+  right: 45px;
+}

@@ -17,9 +17,9 @@ return new class extends Migration
             $table->string(column:'email');
             $table->string(column:'nic');
             $table->string(column:'address');
-            $table->String(column:'qualification');
+            $table->string(column:'qualification');
             $table->integer(column:'phone_no');
-            $table->integer(column:'password');
+            $table->string(column:'password');
             $table->timestamps();
         });
     }

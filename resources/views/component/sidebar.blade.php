@@ -9,7 +9,7 @@
 
   <ul class="nav nav-pills flex-column mb-auto p-2">
     <li class="nav-item small text-uppercase text-white-50 px-2 pt-2 pb-1">Main</li>
-    <li><a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+    <li><a class="nav-link active" href="{{route('admin.home')}}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
 
     {{-- 1. Students Dropdown --}}
     <li>

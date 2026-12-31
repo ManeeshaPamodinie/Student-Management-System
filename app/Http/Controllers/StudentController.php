@@ -4,9 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
+
+
+    public function dashboard()
+    {
+        return view('students.dashboard');
+    }
 
     public function index(Request $request){
         $search = $request->input('search');
@@ -32,13 +39,14 @@ class StudentController extends Controller
 
             $imagePath = ImageUpload::uploadImage($request ->file('image'), 'student/profile');
             Student::query()->create([
+
                 'reg_no'        => $request->register_no,
                 'name'          => $request->name,
                 'email'         => $request->email,
                 'address'       => $request->address,
                 'DOB'           => $request->dob,
                 'phone_no'       => $request->phone,
-                'password'       => $request->password,
+                'password'       => Hash::make($request->password),
                 'image'       => $imagePath,
                 
             ]);
@@ -69,7 +77,7 @@ class StudentController extends Controller
                     'address'       => $request->address,
                     'DOB'           => $request->dob,
                     'phone_no'       => $request->phone,
-                    'password'       => $request->password,
+                    'password'       => Hash::make($request->password),
                 ]);
                 
 

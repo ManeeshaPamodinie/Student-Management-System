@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string(column:'address');
             $table->date(column:'DOB');
             $table->integer(column:'phone_no');
-            $table->integer(column:'password');
+            $table->string(column:'password');
             $table->string(column:'image');
             $table->timestamps();
         });

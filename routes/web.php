@@ -5,11 +5,15 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\LoginController;
 
 
 Route::get('/home', [AdminController::class, 'home']) ->name(name:'admin.home');
 Route::get('about', [AdminController::class, 'about'])->name(name:'admin.about');
 
+Route::get('/', [LoginController::class, 'login'])->name('login');
+Route::post('/login-check', [LoginController::class, 'loginCheck'])->name('login.check');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::prefix('student')->group(function(){
     Route::get('/register', [StudentController::class, 'create'])->name('students.create');
@@ -19,6 +23,9 @@ Route::prefix('student')->group(function(){
     Route::get('/edit/{id}', [StudentController::class, 'edit'])->name('student.edit');
     Route::post('/update', [StudentController::class, 'update'])->name('student.update');
 
+    Route::middleware('auth:student')->group(function(){
+        Route::get('/dashboard', [StudentController::class, 'dashboard'])->name('students.dashboard');
+    });
 });
 
 

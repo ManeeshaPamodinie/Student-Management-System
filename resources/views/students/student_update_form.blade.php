@@ -12,10 +12,11 @@
         <div class="col-md-6">
             <h1 class="mb-4 text-center">Student Update</h1>
 
-            <form action="{{ route('student.update') }}" method="post">
+            <form action="{{ route('student.update') }}" method="post" >
             @csrf
 
                 <input type="hidden" name="id" value="{{$student->id }}">
+
                 <div class="form-group mb-3">
                     <label for="registerNo">Register No</label>
                     <input type="text" id="registerNo" name="register_no" class="form-control" placeholder="Register no" required value="{{$student->reg_no}}">
