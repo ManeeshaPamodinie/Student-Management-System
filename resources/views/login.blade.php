@@ -69,7 +69,7 @@
         </button>
         
         <p class="small text-body-secondary text-center mb-0">
-          No account? <a href="{{ route('students.create') }}" class="text-decoration-none fw-medium">Register as student</a>
+          No account? <a href="#" class="text-decoration-none fw-medium">Register as student</a>
         </p>
       </form>
     </div>

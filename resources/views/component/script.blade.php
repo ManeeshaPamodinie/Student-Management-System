@@ -1,3 +1,5 @@
+{{--about us script--}}
+
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         // 1. Tabs Handler
@@ -76,7 +78,28 @@
     });
 </script>
 
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+
+<!-- Bootstrap JS -->
 <script src="{{ asset('assets/js/bootstrap.bundle.js') }}"></script>
+
+<!-- DataTable Initialization -->
+<script>
+    $(document).ready(function () {
+        $('#studentTable').DataTable({
+            pageLength: 5,
+            lengthMenu: [5, 10, 25, 50],
+            ordering: true,
+            searching: true,
+            paging: true,
+            info: true
+        });
+    });
+</script>
 
 </body>
 </html>
