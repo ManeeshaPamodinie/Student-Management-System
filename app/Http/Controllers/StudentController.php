@@ -51,7 +51,7 @@ class StudentController extends Controller
                 
             ]);
 
-            return redirect()-> route('student.list');
+            return redirect()-> route('student.list')->with('success', 'Student registered successfully!');
         }catch(\Exception $e){
             return $e->getMessage();
         }
@@ -81,7 +81,7 @@ class StudentController extends Controller
                 ]);
                 
 
-            return redirect()-> route('student.list');
+            return redirect()-> route('student.list')->with('success', 'Student update successfully!');
         }catch(\Exception $e){
             return $e->getMessage();
         }
@@ -93,7 +93,7 @@ class StudentController extends Controller
                 ->where('id', $id)
                 ->delete();
 
-            return redirect()->route('student.list');
+            return redirect()->route('student.list')->with('success', 'Student delete successfully!');
 
         }
         catch(\Exception $e){
@@ -103,5 +103,5 @@ class StudentController extends Controller
 
     }
 
-
+    
 }
